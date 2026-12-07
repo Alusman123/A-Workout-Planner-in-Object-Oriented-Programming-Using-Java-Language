@@ -1,3 +1,35 @@
+
+interface Today { // 08 pre-finals interface
+    void doToday();
+}
+
+abstract class Workout {// 07 pre-finals abstract
+    public abstract void doWorkout();
+}
+
+class Calisthenics extends Workout { // 06 midterms inheritance
+    private String type; // 05 midterms encapsulation
+    private int reps;
+    public void doWorkout() {
+        
+    }
+}
+
+class Weights extends Workout { // 06 midterms inheritance
+    private int kg; // 05 midterms encapsulation
+    private int reps;
+    
+    public void doWorkout() {
+        
+    }
+}
+
+class Display { // 04 midterms constructor
+    void Display() {
+        // dito narin mag polymorphism cguro, figure out nalang
+    }
+}
+
 public class App {
     public static void main(String[] args) throws Exception {
         System.out.println("Hello, World!");
