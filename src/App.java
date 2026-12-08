@@ -1,15 +1,22 @@
 import java.util.*;
 
-interface Time { // 08 pre-finals interface
-    public void TimeSetter();
+interface Account { // 08 pre-finals interface
+        HashMap<String, String> user = new HashMap<>();
+        
+        static void username() {
+            Scanner s = new Scanner(System.in);
+            
+            System.out.print("Enter a username: ");
+            String name = s.nextLine();
+        }
 }
 
 
 abstract class Workout {// 07 pre-finals abstract
-    public abstract void doWorkout();
+    public abstract void doWorkout(Display d);
 }
 
-class Calisthenics extends Workout implements Time { // 06 midterms inheritance
+class Calisthenics extends Workout implements Account { // 06 midterms inheritance
     private int days; // 05 midterms encapsulation
     private String difficulty;
     
@@ -35,459 +42,255 @@ class Calisthenics extends Workout implements Time { // 06 midterms inheritance
             difficulty.equalsIgnoreCase("Intermediate") ||
             difficulty.equalsIgnoreCase("Advanced")) {
             this.difficulty = difficulty;
-            return;
+            } else {
+                this.difficulty = "";
+                System.out.println("Beginner, intermediate, or advanced?");
             }
     }
     
-    private void beginnerCalisthenics(int days) {
-        switch(days) {
-            case 1:
-                System.out.println("Full Body:");
-                System.out.println("Push ups - 3x5");
-                System.out.println("Chair dips - 3x5");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-                System.out.println("Dead Hang - 3x15 seconds");
-                System.out.println("Negative pull ups - 3x3");
-                System.out.println("Scapula pull ups - 3x3");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-            break;
-            
-            case 2:
-                System.out.println("Monday - Chest and Core:");
-                System.out.println("Push ups - 3x5");
-                System.out.println("Chair dips - 3x5");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-                System.out.println("\nTuesday - Back and Legs:");
-                System.out.println("Dead Hang - 3x15 seconds");
-                System.out.println("Negative pull ups - 3x3");
-                System.out.println("Scapula pull ups - 3x3");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-            break;
-            
-            case 3:
-                System.out.println("Monday - Chest and Core:");
-                System.out.println("Push ups - 3x5");
-                System.out.println("Chair dips - 3x5");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-                System.out.println("\nWednesday - Back:");
-                System.out.println("Dead Hang - 3x15 seconds");
-                System.out.println("Negative pull ups - 3x3");
-                System.out.println("Scapula pull ups - 3x3");
-                System.out.println("\nFriday - Legs:");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-            break;
-            
-            case 4:
-                System.out.println("Monday - Chest:");
-                System.out.println("Push ups - 3x5");
-                System.out.println("Chair dips - 3x5");
-                System.out.println("\nTuesday - Core:");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-                System.out.println("\nFriday - Back:");
-                System.out.println("Dead Hang - 3x15 seconds");
-                System.out.println("Negative pull ups - 3x3");
-                System.out.println("Scapula pull ups - 3x3");
-                System.out.println("\nSaturday - Legs:");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-            break;
+    private void beginnerCalisthenics(int days, Display d) {
+        String[] chest = {
+            "Push ups - 3x5",
+            "Chair dips - 3x5"
+        };
 
-            case 5:
-                System.out.println("Monday - Chest:");
-                System.out.println("Push ups - 3x5");
-                System.out.println("Chair dips - 3x5");
-                System.out.println("\nTuesday - Core:");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-                System.out.println("\nWednesday - Back:");
-                System.out.println("Dead Hang - 3x15 seconds");
-                System.out.println("Negative pull ups - 3x3");
-                System.out.println("Scapula pull ups - 3x3");
-                System.out.println("\nThursday - Legs:");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-                System.out.println("\nFriday - Whole Body (2 Sets):");
-                System.out.println("Push ups - 2x5");
-                System.out.println("Chair dips - 2x5");
-                System.out.println("Crunches - 2x8");
-                System.out.println("Mountain climbers - 2x10");
-                System.out.println("Dead Hang - 2x15 seconds");
-                System.out.println("Negative pull ups - 2x3");
-                System.out.println("Scapula pull ups - 2x3");
-                System.out.println("Squats - 2x8");
-                System.out.println("Lunges - 2x4 each side");
-            break;
+        String[] core = {
+            "Crunches - 3x8",
+            "Mountain climbers - 3x10"
+        };
+        String[] back = {
+            "Dead Hang - 3x15 seconds",
+            "Negative pull ups - 3x3",
+            "Scapula pull ups - 3x3"
+        };
+        String[] legs = {
+            "Squats - 3x8",
+            "Lunges - 3x4 each side"
+        };
 
-            case 6:
-                System.out.println("Monday - Chest and Core:");
-                System.out.println("Push ups - 3x5");
-                System.out.println("Chair dips - 3x5");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-                System.out.println("\nTuesday - Back and Legs:");
-                System.out.println("Dead Hang - 3x15 seconds");
-                System.out.println("Negative pull ups - 3x3");
-                System.out.println("Scapula pull ups - 3x3");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-                System.out.println("\nWednesday - Core:");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-                System.out.println("\nThursday - Legs:");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-                System.out.println("\nFriday - Chest and Core:");
-                System.out.println("Push ups - 3x5");
-                System.out.println("Chair dips - 3x5");
-                System.out.println("Crunches - 3x8");
-                System.out.println("Mountain climbers - 3x10");
-                System.out.println("\nSaturday - Back and Legs:");
-                System.out.println("Dead Hang - 3x15 seconds");
-                System.out.println("Negative pull ups - 3x3");
-                System.out.println("Scapula pull ups - 3x3");
-                System.out.println("Squats - 3x8");
-                System.out.println("Lunges - 3x4 each side");
-            break;
+        String[] full = {
+            "Push ups - 2x5",
+            "Chair dips - 2x5",
+            "Crunches - 2x8",
+            "Mountain climbers - 2x10",
+            "Dead Hang - 2x15 seconds",
+            "Negative pull ups - 2x3",
+            "Scapula pull ups - 2x3",
+            "Squats - 2x8",
+            "Lunges - 2x4 each side"
+        };
 
-            case 7:
-                beginnerCalisthenics(6);
-                System.out.println("\nSunday - Whole Body (2 Sets):");
-                System.out.println("Push ups - 2x5");
-                System.out.println("Chair dips - 2x5");
-                System.out.println("Crunches - 2x8");
-                System.out.println("Mountain climbers - 2x10");
-                System.out.println("Dead Hang - 2x15 seconds");
-                System.out.println("Negative pull ups - 2x3");
-                System.out.println("Scapula pull ups - 2x3");
-                System.out.println("Squats - 2x8");
-                System.out.println("Lunges - 2x4 each side");
-            break;
-        }
+        print(days, d, chest, core, back, legs, full);
     }
 
-    private void intermediateCalisthenics(int days) {
-        switch(days) {
-            case 1:
-                System.out.println("Full Body:");
-                System.out.println("Push ups - 3x10-15");
-                System.out.println("Dips - 3x5-10");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-                System.out.println("Dead hang - 3x40 seconds");
-                System.out.println("Scapula pull ups - 3x10");
-                System.out.println("Pull ups - 3x5");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-            break;
-            
-            case 2:
-                System.out.println("Monday - Chest and Core:");
-                System.out.println("Push ups - 3x10-15");
-                System.out.println("Dips - 3x5-10");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-                System.out.println("\nTuesday - Back and Legs:");
-                System.out.println("Dead hang - 3x40 seconds");
-                System.out.println("Scapula pull ups - 3x10");
-                System.out.println("Pull ups - 3x5");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-            break;
-            
-            case 3:
-                System.out.println("Monday - Chest and Core:");
-                System.out.println("Push ups - 3x10-15");
-                System.out.println("Dips - 3x5-10");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-                System.out.println("\nWednesday - Back:");
-                System.out.println("Dead hang - 3x40 seconds");
-                System.out.println("Scapula pull ups - 3x10");
-                System.out.println("Pull ups - 3x5");
-                System.out.println("\nFriday - Legs:");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-            break;
-            
-            case 4:
-                System.out.println("Monday - Chest:");
-                System.out.println("Push ups - 3x10-15");
-                System.out.println("Dips - 3x5-10");
-                System.out.println("\nTuesday - Core:");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-                System.out.println("\nFriday - Back:");
-                System.out.println("Dead hang - 3x40 seconds");
-                System.out.println("Scapula pull ups - 3x10");
-                System.out.println("Pull ups - 3x5");
-                System.out.println("\nSaturday - Legs:");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-            break;
+    private void intermediateCalisthenics(int days, Display d) {
+        String[] chest = {
+            "Push ups - 3x10-15",
+            "Dips - 3x5-10"
+        };
 
-            case 5:
-                System.out.println("Monday - Chest:");
-                System.out.println("Push ups - 3x10-15");
-                System.out.println("Dips - 3x5-10");
-                System.out.println("\nTuesday - Core:");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-                System.out.println("\nWednesday - Back:");
-                System.out.println("Dead hang - 3x40 seconds");
-                System.out.println("Scapula pull ups - 3x10");
-                System.out.println("Pull ups - 3x5");
-                System.out.println("\nThursday - Legs:");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-                System.out.println("\nFriday - Whole Body (2 Sets):");
-                System.out.println("Push ups - 2x10-15");
-                System.out.println("Dips - 2x5-10");
-                System.out.println("Crunches - 2x15-20");
-                System.out.println("Bicycle crunches - 2x20-40");
-                System.out.println("Hollow body hold - 2x10-20 seconds");
-                System.out.println("Dead hang - 2x40 seconds");
-                System.out.println("Scapula pull ups - 2x10");
-                System.out.println("Pull ups - 2x5");
-                System.out.println("Squats - 2x15-25");
-                System.out.println("Lunges - 2x10-15 each side");
-                System.out.println("Assisted pistol squats - 2x10 each side");
-            break;
+        String[] core = {
+            "Crunches - 3x15-20",
+            "Bicycle crunches - 3x20-40",
+            "Hollow body hold - 3x10-20 seconds"
+        };
 
-            case 6:
-                System.out.println("Monday - Chest and Core:");
-                System.out.println("Push ups - 3x10-15");
-                System.out.println("Dips - 3x5-10");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-                System.out.println("\nTuesday - Back and Legs:");
-                System.out.println("Dead hang - 3x40 seconds");
-                System.out.println("Scapula pull ups - 3x10");
-                System.out.println("Pull ups - 3x5");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-                System.out.println("\nWednesday - Core:");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-                System.out.println("\nThursday - Legs:");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-                System.out.println("\nFriday - Chest and Core:");
-                System.out.println("Push ups - 3x10-15");
-                System.out.println("Dips - 3x5-10");
-                System.out.println("Crunches - 3x15-20");
-                System.out.println("Bicycle crunches - 3x20-40");
-                System.out.println("Hollow body hold - 3x10-20 seconds");
-                System.out.println("\nSaturday - Back and Legs:");
-                System.out.println("Dead hang - 3x40 seconds");
-                System.out.println("Scapula pull ups - 3x10");
-                System.out.println("Pull ups - 3x5");
-                System.out.println("Squats - 3x15-25");
-                System.out.println("Lunges - 3x10-15 each side");
-                System.out.println("Assisted pistol squats - 3x10 each side");
-            break;
+        String[] back = {
+            "Dead hang - 3x40 seconds",
+            "Scapula pull ups - 3x10",
+            "Pull ups - 3x5"
+        };
 
-            case 7:
-                intermediateCalisthenics(6);
-                System.out.println("\nSunday - Whole Body (2 Sets):");
-                System.out.println("Push ups - 2x10-15");
-                System.out.println("Dips - 2x5-10");
-                System.out.println("Crunches - 2x15-20");
-                System.out.println("Bicycle crunches - 2x20-40");
-                System.out.println("Hollow body hold - 2x10-20 seconds");
-                System.out.println("Dead hang - 2x40 seconds");
-                System.out.println("Scapula pull ups - 2x10");
-                System.out.println("Pull ups - 2x5");
-                System.out.println("Squats - 2x15-25");
-                System.out.println("Lunges - 2x10-15 each side");
-                System.out.println("Assisted pistol squats - 2x10 each side");
-            break;
-        }
+        String[] legs = {
+            "Squats - 3x15-25",
+            "Lunges - 3x10-15 each side",
+            "Assisted pistol squats - 3x10 each side"
+        };
+
+        String[] full = {
+            "Push ups - 2x10-15",
+            "Dips - 2x5-10",
+            "Crunches - 2x15-20",
+            "Bicycle crunches - 2x20-40",
+            "Hollow body hold - 2x10-20 seconds",
+            "Dead hang - 2x40 seconds",
+            "Scapula pull ups - 2x10",
+            "Pull ups - 2x5",
+            "Squats - 2x15-25",
+            "Lunges - 2x10-15 each side",
+            "Assisted pistol squats - 2x10 each side"
+        };
+
+        print(days, d, chest, core, back, legs, full);
     }
 
-    private void advancedCalisthenics(int days) {
-        switch(days) {
+    private void advancedCalisthenics(int days, Display d) {
+        String[] chest = {
+            "Push ups - 3x30-50",
+            "Pike push ups - 3x10-20",
+            "Dips - 3x20"
+        };
+
+        String[] core = {
+            "Hollow body hold - 3x40 seconds",
+            "Bicycle crunches - 3x50",
+            "Laying leg raises - 3x20"
+        };
+
+        String[] back = {
+            "Dead hang - 3x1 minute",
+            "Scapula pull ups - 3x20",
+            "Pull ups - 3x10-20"
+        };
+
+        String[] legs = {
+            "Squats - 3x40",
+            "Assisted pistol squats - 3x15 each side",
+            "Pistol squats - 3x5 each side"
+        };
+
+        String[] full = {
+            "Push ups - 2x30-50",
+            "Pike push ups - 2x10-20",
+            "Dips - 2x20",
+            "Hollow body hold - 2x40 seconds",
+            "Bicycle crunches - 2x50",
+            "Laying leg raises - 2x20",
+            "Dead hang - 2x1 minute",
+            "Scapula pull ups - 2x20",
+            "Pull ups - 2x10-20",
+            "Squats - 2x40",
+            "Assisted pistol squats - 2x15 each side",
+            "Pistol squats - 2x5 each side"
+        };
+
+        print(days, d, chest, core, back, legs, full);
+    }
+
+    private void print(int days, Display d, String[] chest, String[] core, String[] back, String[] legs, String[] full) {
+        switch (days) {
             case 1:
-                System.out.println("Full Body:");
-                System.out.println("Push ups - 3x30-50");
-                System.out.println("Pike push ups - 3x10-20");
-                System.out.println("Dips - 3x20");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
-                System.out.println("Dead hang - 3x1 minute");
-                System.out.println("Scapula pull ups - 3x20");
-                System.out.println("Pull ups - 3x10-20");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                System.out.println("\nFull body");
+                System.out.println("Chest:");
+                d.Display(chest);
+
+                System.out.println("Core:");
+                d.Display(core);
+
+                System.out.println("Back:");
+                d.Display(back);
+
+                System.out.println("Legs:");
+                d.Display(legs);
             break;
-            
+
             case 2:
-                System.out.println("Monday - Chest/Shoulders and Core:");
-                System.out.println("Push ups - 3x30-50");
-                System.out.println("Pike push ups - 3x10-20");
-                System.out.println("Dips - 3x20");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                System.out.println("\nMonday - Chest and Core:");
+                d.Display(chest);
+                d.Display(core);
+
                 System.out.println("\nTuesday - Back and Legs:");
-                System.out.println("Dead hang - 3x1 minute");
-                System.out.println("Scapula pull ups - 3x20");
-                System.out.println("Pull ups - 3x10-20");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
+                d.Display(back);
+                d.Display(legs);
             break;
-            
+
             case 3:
-                System.out.println("Monday - Chest/Shoulders and Core:");
-                System.out.println("Push ups - 3x30-50");
-                System.out.println("Pike push ups - 3x10-20");
-                System.out.println("Dips - 3x20");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                System.out.println("\nMonday - Chest and Core:");
+                d.Display(chest);
+                d.Display(core);
+
                 System.out.println("\nWednesday - Back:");
-                System.out.println("Dead hang - 3x1 minute");
-                System.out.println("Scapula pull ups - 3x20");
-                System.out.println("Pull ups - 3x10-20");
+                d.Display(back);
+
                 System.out.println("\nFriday - Legs:");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
+                d.Display(legs);
             break;
-            
+
             case 4:
-                System.out.println("Monday - Chest/Shoulders:");
-                System.out.println("Push ups - 3x30-50");
-                System.out.println("Pike push ups - 3x10-20");
-                System.out.println("Dips - 3x20");
+                System.out.println("\nMonday - Chest:");
+                d.Display(chest);
+
                 System.out.println("\nTuesday - Core:");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                d.Display(core);
+
                 System.out.println("\nFriday - Back:");
-                System.out.println("Dead hang - 3x1 minute");
-                System.out.println("Scapula pull ups - 3x20");
-                System.out.println("Pull ups - 3x10-20");
+                d.Display(back);
+
                 System.out.println("\nSaturday - Legs:");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
+                d.Display(legs);
             break;
 
             case 5:
-                System.out.println("Monday - Chest/Shoulders:");
-                System.out.println("Push ups - 3x30-50");
-                System.out.println("Pike push ups - 3x10-20");
-                System.out.println("Dips - 3x20");
+                System.out.println("\nMonday - Chest:");
+                d.Display(chest);
+
                 System.out.println("\nTuesday - Core:");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                d.Display(core);
+
                 System.out.println("\nWednesday - Back:");
-                System.out.println("Dead hang - 3x1 minute");
-                System.out.println("Scapula pull ups - 3x20");
-                System.out.println("Pull ups - 3x10-20");
+                d.Display(back);
+
                 System.out.println("\nThursday - Legs:");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
-                System.out.println("\nFriday - Whole Body (2 Sets):");
-                System.out.println("Push ups - 2x30-50");
-                System.out.println("Pike push ups - 2x10-20");
-                System.out.println("Dips - 2x20");
-                System.out.println("Hollow body hold - 2x40 seconds");
-                System.out.println("Bicycle crunches - 2x50");
-                System.out.println("Laying leg raises - 2x20");
-                System.out.println("Dead hang - 2x1 minute");
-                System.out.println("Scapula pull ups - 2x20");
-                System.out.println("Pull ups - 2x10-20");
-                System.out.println("Squats - 2x40");
-                System.out.println("Assisted pistol squats - 2x15 each side");
-                System.out.println("Pistol squats - 2x5 each side");
+                d.Display(legs);
+                
+                System.out.println("\nFriday - Whole Body:");
+                d.Display(full);
             break;
 
             case 6:
-                System.out.println("Monday - Chest/Shoulders and Core:");
-                System.out.println("Push ups - 3x30-50");
-                System.out.println("Pike push ups - 3x10-20");
-                System.out.println("Dips - 3x20");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                System.out.println("\nMonday - Chest and Core:");
+                d.Display(chest);
+                d.Display(core);
+
                 System.out.println("\nTuesday - Back and Legs:");
-                System.out.println("Dead hang - 3x1 minute");
-                System.out.println("Scapula pull ups - 3x20");
-                System.out.println("Pull ups - 3x10-20");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
+                d.Display(back);
+                d.Display(legs);
+
                 System.out.println("\nWednesday - Core:");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                d.Display(core);
+
                 System.out.println("\nThursday - Legs:");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
-                System.out.println("\nFriday - Chest/Shoulders and Core:");
-                System.out.println("Push ups - 3x30-50");
-                System.out.println("Pike push ups - 3x10-20");
-                System.out.println("Dips - 3x20");
-                System.out.println("Hollow body hold - 3x40 seconds");
-                System.out.println("Bicycle crunches - 3x50");
-                System.out.println("Laying leg raises - 3x20");
+                d.Display(legs);
+
+                System.out.println("\nFriday - Chest and Core:");
+                d.Display(chest);
+                d.Display(core);
+
                 System.out.println("\nSaturday - Back and Legs:");
-                System.out.println("Dead hang - 3x1 minute");
-                System.out.println("Scapula pull ups - 3x20");
-                System.out.println("Pull ups - 3x10-20");
-                System.out.println("Squats - 3x40");
-                System.out.println("Assisted pistol squats - 3x15 each side");
-                System.out.println("Pistol squats - 3x5 each side");
+                d.Display(back);
+                d.Display(legs);
             break;
 
             case 7:
-                advancedCalisthenics(6);
-                System.out.println("\nSunday - Whole Body (2 Sets):");
-                System.out.println("Push ups - 2x30-50");
-                System.out.println("Pike push ups - 2x10-20");
-                System.out.println("Dips - 2x20");
-                System.out.println("Hollow body hold - 2x40 seconds");
-                System.out.println("Bicycle crunches - 2x50");
-                System.out.println("Laying leg raises - 2x20");
-                System.out.println("Dead hang - 2x1 minute");
-                System.out.println("Scapula pull ups - 2x20");
-                System.out.println("Pull ups - 2x10-20");
-                System.out.println("Squats - 2x40");
-                System.out.println("Assisted pistol squats - 2x15 each side");
-                System.out.println("Pistol squats - 2x5 each side");
+                System.out.println("\nMonday - Chest and Core:");
+                d.Display(chest);
+                d.Display(core);
+
+                System.out.println("\nTuesday - Back and Legs:");
+                d.Display(back);
+                d.Display(legs);
+
+                System.out.println("\nWednesday - Core:");
+                d.Display(core);
+
+                System.out.println("\nThursday - Legs:");
+                d.Display(legs);
+
+                System.out.println("\nFriday - Chest and Core:");
+                d.Display(chest);
+                d.Display(core);
+
+                System.out.println("\nSaturday - Back and Legs:");
+                d.Display(back);
+                d.Display(legs);
+                
+                System.out.println("\nSunday - Whole Body:");
+                d.Display(full);
             break;
         }
     }
     
-    public void doWorkout() {
+    public void doWorkout(Display d) {
         Scanner sc = new Scanner(System.in);
         
         System.out.print("How many days do you want to workout? ");
@@ -503,22 +306,26 @@ class Calisthenics extends Workout implements Time { // 06 midterms inheritance
         System.out.println("Are you a beginner, intermediate, or advanced?");
         String difficulty = sc.nextLine();
         setDifficulty(difficulty);
+        if (getDifficulty().equals("")) {
+            return;
+        }
+
+         if (!d.ask()) {
+            System.out.println("Alright, next time it is");
+            return;
+        }
         
         if (getDifficulty().equalsIgnoreCase("Beginner")) {
-            beginnerCalisthenics(getDays());
+            beginnerCalisthenics(getDays(), d);
         } else if (getDifficulty().equalsIgnoreCase("Intermediate")) {
-            intermediateCalisthenics(getDays());
+            intermediateCalisthenics(getDays(), d);
         } else if (getDifficulty().equalsIgnoreCase("Advanced")) {
-            advancedCalisthenics(getDays());
+            advancedCalisthenics(getDays(), d);
         }
-    }
-    @Override
-    public void TimeSetter() {
-        
     }
 }
 
-class Gym extends Workout implements Time { // 06 midterms inheritance
+class Gym extends Workout implements Account { // 06 midterms inheritance
     private int days; // 05 midterms encapsulation
     private String difficulty;
     
@@ -527,12 +334,12 @@ class Gym extends Workout implements Time { // 06 midterms inheritance
     }
     
     public void setDays(int days) {
-    if (days >= 1 && days <= 7) {
-        this.days = days;
-    } else {
-        this.days = 0;
-        System.out.println("Please enter a number of days between 1 and 7.");
-        }
+        if (days >= 1 && days <= 7) {
+            this.days = days;
+        } else {
+            this.days = 0;
+            System.out.println("Please enter a number of days between 1 and 7.");
+            }
     }
     
     public String getDifficulty() {
@@ -543,376 +350,212 @@ class Gym extends Workout implements Time { // 06 midterms inheritance
         if (difficulty.equalsIgnoreCase("Beginner") ||
             difficulty.equalsIgnoreCase("Intermediate") ||
             difficulty.equalsIgnoreCase("Advanced")) {
-            this.difficulty = difficulty;
-            return;
+                this.difficulty = difficulty;
+            } else {
+                this.difficulty = "";
+                System.out.println("Please type beginner, intermediate, or advanced.");
             }
     }
     
-    private void beginnerGym(int days) {
-        System.out.println("Sets per exercise: 2 - 3\n Reps: 8 - 12\n Weight: 5lbs - 20lbs");
+    private void beginnerGym(int days, Display d) {
+        System.out.println("Sets per exercise: 2 - 3\nReps: 8 - 12\nWeight: 5lbs - 20lbs");
+        print(days, d);
+    }
+
+    private void intermediateGym(int days, Display d) {
+        System.out.println("Sets per exercise: 2 - 3\nReps: 8 - 12\nWeight: 25lbs - 45lbs");
+        print(days, d);
+    }
+
+    private void advancedGym(int days, Display d) {
+        System.out.println("Sets per exercise: 2 - 3\nReps: 8 - 12\nWeight: 50lbs and up");
+        print(days, d);
+    }
+
+    private void print(int days, Display d) {
+        String[] chest = {
+            "Incline Press",
+            "High-to-Low Cable Fly",
+            "Flat Bench Press"
+        };
+
+        String[] back = {
+            "Lat Pulldown",
+            "Seated Cable Row",
+            "Single-Arm Dumbbell Row",
+            "Seated Underhand Grip Row"
+        };
+
+        String[] shoulder = {
+            "Seated Dumbbell Overhead Press",
+            "Bent-Over Dumbbell Reverse Fly",
+            "Alternating Dumbbell Front Raise"
+        };
+
+        String[] tricep = {
+            "Cable Rope",
+            "V-Bar Pushdown"
+        };
+
+        String[] bicep = {
+            "Incline Dumbbell Curl",
+            "Preacher Curl (Machine, Cable, or Dumbbell)"
+        };
         
+        String[] leg = {
+            "Barbell Back Squat",
+            "Romanian Deadlift",
+            "Seated Leg Curl",
+            "Lying Leg Curl"
+        };
+        
+        String[] core = {
+            "Cable Crunch",
+            "Hanging Leg Raise",
+            "Dumbbell Side Bend"
+        };
+
         switch(days) {
             case 1:
-                System.out.println("Monday - Full Body Workout:");
-                System.out.println("Chest: Incline Press, High-to-Low Cable Fly, Flat Bench Press");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise");
-                System.out.println("Tuesday to Sunday: Rest");
+                System.out.println("\nMonday - Full Body Workout:");
+                d.Display("Chest", chest);
+                d.Display("Back", back);
+                d.Display("Shoulder", shoulder);
+                d.Display("Tricep", tricep);
+                d.Display("Bicep", bicep);
+                d.Display("Leg", leg);
+                d.Display("Core", core);
+                System.out.println("\nTuesday to Sunday: Rest");
             break;
-            
+
             case 2:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
+                System.out.println("\nMonday - Chest:");
+                d.Display(chest);
+
                 System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Wednesday to Sunday: Rest");
+                d.Display(back);
+
+                System.out.println("\nWednesday to Sunday: Rest");
             break;
-            
+
             case 3:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
+                System.out.println("\nMonday - Chest:");
+                d.Display(chest);
+
                 System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
+                d.Display(back);
+
                 System.out.println("\nWednesday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("Thursday to Sunday: Rest");
+                d.Display(shoulder);
+
+                System.out.println("\nThursday to Sunday: Rest");
             break;
-            
+
             case 4:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
+                System.out.println("\nMonday - Chest:");
+                d.Display(chest);
+
                 System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
+                d.Display(back);
+
                 System.out.println("\nWednesday: Rest");
-                System.out.println("\nThursday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("\nFriday & Saturday - Leg & Core:");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nSunday: Rest");
+                
+                System.out.println("\nThursday - Back and Bicep:");
+                d.Display(back);
+                d.Display("Bicep", bicep);
+
+                System.out.println("\nFriday - Leg & Core:");
+                d.Display("Leg", leg);
+                d.Display("Core", core);
+
+                System.out.println("\nSaturday and Sunday: Rest");
             break;
 
             case 5:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
+                System.out.println("\nMonday - Chest and Bicep:");
+                d.Display(chest);
+                d.Display("Bicep", bicep);
+
+                System.out.println("\nTuesday - Back and Tricep:");
+                d.Display(back);
+                d.Display("Tricep", tricep);
+
                 System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
+                d.Display("Tricep", tricep);
+                d.Display("Core", core);
+
                 System.out.println("\nThursday - Chest & Shoulder:");
-                System.out.println("Chest: Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("Shoulder: Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("\nFriday & Saturday - Shoulder, Leg & Core:");
-                System.out.println("Shoulder: Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSunday: Rest");
+                d.Display("Chest", chest);
+                d.Display("Shoulder", shoulder);
+
+                System.out.println("\nFriday - Shoulder, Leg & Core:");
+                d.Display("Shoulder", shoulder);
+                d.Display("Leg", leg);
+                d.Display("Core", core);
+
+                System.out.println("\nSaturday and Sunday: Rest");
             break;
 
             case 6:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Cable Fly, Flat Bench Press");
+                System.out.println("\nMonday - Chest:");
+                d.Display(chest);
+
                 System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
+                d.Display(back);
+
                 System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
+                d.Display("Tricep", tricep);
+                d.Display("Core", core);
+
                 System.out.println("\nThursday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
+                d.Display(shoulder);
+
                 System.out.println("\nFriday - Back, Leg & Core:");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
+                d.Display("Back", back);
+                d.Display("Leg", leg);
+                d.Display("Core", core);
+
                 System.out.println("\nSaturday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
+                d.Display("Bicep", bicep);
+                d.Display("Leg", leg);
+                d.Display("Core", core);
+
                 System.out.println("\nSunday: Rest");
             break;
 
             case 7:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Cable Fly, Flat Bench Press");
+                System.out.println("\nMonday - Chest:");
+                d.Display(chest);
+
                 System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
+                d.Display(back);
+
                 System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
+                d.Display("Tricep", tricep);
+                d.Display("Core", core);
+
                 System.out.println("\nThursday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
+                d.Display(shoulder);
+                
                 System.out.println("\nFriday - Back, Leg & Core:");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
+                d.Display("Back", back);
+                d.Display("Leg", leg);
+                d.Display("Core", core);
+
                 System.out.println("\nSaturday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
+                d.Display("Bicep", bicep);
+                d.Display("Leg", leg);
+                d.Display("Core", core);
+
                 System.out.println("\nSunday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
+                d.Display("Bicep", bicep);
+                d.Display("Leg", leg);
+                d.Display("Core", core);
             break;
         }
     }
 
-    private void intermediateGym(int days) {
-        System.out.println("Sets per exercise: 2 - 3\n Reps: 8 - 12\n Weight: 25lbs - 45lbs");
-        
-        switch(days) {
-            case 1:
-                System.out.println("Monday - Full Body Workout:");
-                System.out.println("Chest: Incline Press, High-to-Low Cable Fly, Flat Bench Press");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise");
-                System.out.println("Tuesday to Sunday: Rest");
-            break;
-            
-            case 2:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Wednesday to Sunday: Rest");
-            break;
-            
-            case 3:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("Thursday to Sunday: Rest");
-            break;
-            
-            case 4:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday: Rest");
-                System.out.println("\nThursday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("\nFriday & Saturday - Leg & Core:");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nSunday: Rest");
-            break;
-
-            case 5:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nThursday - Chest & Shoulder:");
-                System.out.println("Chest: Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("Shoulder: Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("\nFriday & Saturday - Shoulder, Leg & Core:");
-                System.out.println("Shoulder: Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSunday: Rest");
-            break;
-
-            case 6:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Cable Fly, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nThursday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("\nFriday - Back, Leg & Core:");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSaturday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSunday: Rest");
-            break;
-
-            case 7:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Cable Fly, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nThursday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("\nFriday - Back, Leg & Core:");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSaturday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSunday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-            break;
-        }
-    }
-
-    private void advancedGym(int days) {
-        System.out.println("Sets per exercise: 2 - 3\n Reps: 8 - 12\n Weight: 50+");
-        
-        switch(days) {
-            case 1:
-                System.out.println("Monday - Full Body Workout:");
-                System.out.println("Chest: Incline Press, High-to-Low Cable Fly, Flat Bench Press");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise");
-                System.out.println("Tuesday to Sunday: Rest");
-            break;
-            
-            case 2:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Wednesday to Sunday: Rest");
-            break;
-            
-            case 3:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("Thursday to Sunday: Rest");
-            break;
-            
-            case 4:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday: Rest");
-                System.out.println("\nThursday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("\nFriday & Saturday - Leg & Core:");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nSunday: Rest");
-            break;
-
-            case 5:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nThursday - Chest & Shoulder:");
-                System.out.println("Chest: Incline Press, High-to-Low Fly/Crossover, Flat Bench Press");
-                System.out.println("Shoulder: Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("\nFriday & Saturday - Shoulder, Leg & Core:");
-                System.out.println("Shoulder: Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSunday: Rest");
-            break;
-
-            case 6:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Cable Fly, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nThursday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("\nFriday - Back, Leg & Core:");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSaturday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSunday: Rest");
-            break;
-
-            case 7:
-                System.out.println("Monday - Chest:");
-                System.out.println("Incline Press, High-to-Low Cable Fly, Flat Bench Press");
-                System.out.println("\nTuesday - Back:");
-                System.out.println("Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("\nWednesday - Tricep & Core:");
-                System.out.println("Tricep: Cable Rope, V-Bar Pushdown");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("\nThursday - Shoulder:");
-                System.out.println("Seated Dumbbell Overhead Press, Bent-Over Dumbbell Reverse Fly, Alternating Dumbbell Front Raise");
-                System.out.println("\nFriday - Back, Leg & Core:");
-                System.out.println("Back: Lat Pulldown, Seated Cable Row, Single-Arm Dumbbell Row, Seated Underhand Grip Row");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSaturday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-                System.out.println("\nSunday - Bicep, Leg & Core:");
-                System.out.println("Bicep: Incline Dumbbell Curl, Preacher Curl (Machine, Cable, or Dumbbell)");
-                System.out.println("Leg: Barbell Back Squat, Romanian Deadlift, Seated Leg Curl, Lying Leg Curl");
-                System.out.println("Core: Cable Crunch, Hanging Leg Raise, Dumbbell Side Bend");
-                System.out.println("Treadmill");
-        
-            break;
-        }
-    }
-    
-    public void doWorkout() {
+    public void doWorkout(Display d) {
         Scanner sc = new Scanner(System.in);
         
         System.out.print("How many days do you want to workout? ");
@@ -928,32 +571,62 @@ class Gym extends Workout implements Time { // 06 midterms inheritance
         System.out.println("Are you a beginner, intermediate, or advanced?");
         String difficulty = sc.nextLine();
         setDifficulty(difficulty);
+        if (getDifficulty().equals("")) {
+            return;
+        }
+
+        if (!d.ask()) {
+            System.out.println("Alright, next time it is");
+            return;
+        }
         
         if (getDifficulty().equalsIgnoreCase("Beginner")) {
-            beginnerGym(getDays());
+            beginnerGym(getDays(), d);
         } else if (getDifficulty().equalsIgnoreCase("Intermediate")) {
-            intermediateGym(getDays());
+            intermediateGym(getDays(), d);
         } else if (getDifficulty().equalsIgnoreCase("Advanced")) {
-            advancedGym(getDays());
+            advancedGym(getDays(), d);
         }
-    }
-    @Override
-    public void TimeSetter() {
-        
     }
 }
 
 class Display { // 04 midterms constructor
-    void Display() {
-        // dito narin mag polymorphism cguro, figure out nalang
+    public boolean ask() {
+        Scanner sc = new Scanner(System.in);
+        while (true) {
+            System.out.print("Do you want to view your workout plan?: ");
+            String answer = sc.nextLine();
+
+            if (answer.equalsIgnoreCase("yes")) {
+                return true;
+            } else if (answer.equalsIgnoreCase("no")) {
+                return false;
+            } else {
+                System.out.println("Please type yes or no.");
+            }
+        }
+    }
+
+    public void Display(String[] exercises) {
+        for (String exercise : exercises) {
+            System.out.println(exercise);
+        }
+    }
+
+    public void Display(String type, String[] exercises) {
+        System.out.println(type + ":");
+        Display(exercises);
     }
 }
 
-public class App {
+public class App implements Account {
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
 		Workout c = new Calisthenics();
 		Workout g = new Gym();
+        Display d = new Display();
+		
+		Account.username();
 
         System.out.println("What workout do you want to do?");
 		System.out.print("Calisthenics or Gym? ");
@@ -961,9 +634,9 @@ public class App {
 		String choice = sc.nextLine();
 		
 		if (choice.equalsIgnoreCase("Calisthenics")) {
-		    c.doWorkout();
+		    c.doWorkout(d);
 		} else if (choice.equalsIgnoreCase("Gym")) {
-		    g.doWorkout();
+		    g.doWorkout(d);
 		}
 
         // * Hello good day po student sorry for being a burden as a teacher i really
