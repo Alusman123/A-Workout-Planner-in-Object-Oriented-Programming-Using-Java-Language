@@ -56,7 +56,7 @@ class Calisthenics extends Workout {
             "Chair dips - 2x5",
             "Crunches - 2x8",
             "Mountain climbers - 2x10",
-            "Dea        d Hang - 2x15 seconds",
+            "Dead Hang - 2x15 seconds",
             "Negative pull ups - 2x3",
             "Scapula pull ups - 2x3",
             "Squats - 2x8",
