@@ -5,7 +5,7 @@ public class App implements Account {
         Scanner sc = new Scanner(System.in);
 		Workout c = new Calisthenics();
 		Workout g = new Gym();
-        		Display d = new Display();
+        Display d = new Display();
 		
 		Account.username();
 		

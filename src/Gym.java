@@ -13,7 +13,6 @@ class Gym extends Workout {
             this.days = days;
         } else {
             this.days = 0;
-            System.out.println("Please enter a number of days between 1 and 7.");
             }
     }
     
@@ -28,7 +27,6 @@ class Gym extends Workout {
                 this.difficulty = difficulty;
             } else {
                 this.difficulty = "";
-                System.out.println("Please type beginner, intermediate, or advanced.");
             }
     }
     
@@ -234,24 +232,36 @@ class Gym extends Workout {
     public void doWorkout(Display d) {
         Scanner sc = new Scanner(System.in);
         
+        for (;;) {
         System.out.print("How many days do you want to workout? ");
         
-        int days = sc.nextInt();
-        sc.nextLine();
-        setDays(days);
-        
-        if (getDays() == 0) {
-            return;
+        try {
+            int days = sc.nextInt();
+            sc.nextLine();
+            setDays(days);
+            
+            if (getDays() != 0) {
+                break;
+                }
+            } catch (InputMismatchException e){
+                sc.nextLine(); 
+            }
         }
         
-        System.out.println("Are you a beginner, intermediate, or advanced?");
-        String difficulty = sc.nextLine();
-        setDifficulty(difficulty);
-        if (getDifficulty().equals("")) {
-            return;
+        for(;;) {
+        System.out.print("Are you a beginner, intermediate, or advanced? ");
+        try {
+            String difficulty = sc.nextLine();
+            setDifficulty(difficulty);
+            if (!getDifficulty().equals("")) {
+                break;
+                }
+            } catch (InputMismatchException e) {
+                sc.nextLine();
+            }
         }
 
-        if (!d.ask()) {
+         if (!d.ask()) {
             System.out.println("Alright, next time it is");
             return;
         }

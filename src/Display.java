@@ -13,7 +13,7 @@ class Display implements Account {
             } else if (answer.equalsIgnoreCase("no")) {
                 return false;
             } else {
-                System.out.println("Please type yes or no.");
+                System.out.print("");
             }
         }
     }
