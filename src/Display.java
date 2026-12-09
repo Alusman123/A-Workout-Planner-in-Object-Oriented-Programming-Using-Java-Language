@@ -11,7 +11,7 @@ class Display implements Account {
             if (answer.equalsIgnoreCase("yes")) {
                 return true;
             } else if (answer.equalsIgnoreCase("no")) {
-                return false;
+                System.out.print("");
             } else {
                 System.out.print("");
             }

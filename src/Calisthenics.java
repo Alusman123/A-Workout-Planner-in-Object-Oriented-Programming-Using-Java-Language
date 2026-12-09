@@ -304,11 +304,8 @@ class Calisthenics extends Workout {
                 sc.nextLine();
             }
         }
-
-         if (!d.ask()) {
-            System.out.println("Alright, next time it is");
-            return;
-        }
+    
+         d.ask();
         
         if (getDifficulty().equalsIgnoreCase("Beginner")) {
             beginnerCalisthenics(getDays(), d);
