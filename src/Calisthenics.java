@@ -164,6 +164,8 @@ class Calisthenics extends Workout {
 
                 System.out.println("Legs:");
                 d.Display(legs);
+
+                System.out.println("\n7 days of rest before next workout");
             break;
 
             case 2:
@@ -174,6 +176,8 @@ class Calisthenics extends Workout {
                 System.out.println("\nTuesday - Back and Legs:");
                 d.Display(back);
                 d.Display(legs);
+
+                System.out.println("\nWednesday - Sunday: Rest");
             break;
 
             case 3:
@@ -181,11 +185,17 @@ class Calisthenics extends Workout {
                 d.Display(chest);
                 d.Display(core);
 
+                System.out.println("\nTuesday: Rest");
+
                 System.out.println("\nWednesday - Back:");
                 d.Display(back);
 
+                System.out.println("\nThursday: Rest");
+
                 System.out.println("\nFriday - Legs:");
                 d.Display(legs);
+
+                System.out.println("\nSaturday to Sunday: Rest");
             break;
 
             case 4:
@@ -195,11 +205,17 @@ class Calisthenics extends Workout {
                 System.out.println("\nTuesday - Core:");
                 d.Display(core);
 
+                System.out.println("\nWednesday: Rest");
+
+                System.out.println("\nThursday: Rest");
+
                 System.out.println("\nFriday - Back:");
                 d.Display(back);
 
                 System.out.println("\nSaturday - Legs:");
                 d.Display(legs);
+
+                System.out.println("\nSunday: Rest");
             break;
 
             case 5:
@@ -217,6 +233,8 @@ class Calisthenics extends Workout {
                 
                 System.out.println("\nFriday - Whole Body:");
                 d.Display(full);
+
+                System.out.println("\nSaturday - Sunday: Rest");
             break;
 
             case 6:
@@ -241,6 +259,8 @@ class Calisthenics extends Workout {
                 System.out.println("\nSaturday - Back and Legs:");
                 d.Display(back);
                 d.Display(legs);
+
+                System.out.println("\nSunday: Rest");
             break;
 
             case 7:
