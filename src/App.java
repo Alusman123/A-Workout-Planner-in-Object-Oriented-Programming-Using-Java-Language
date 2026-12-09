@@ -1,23 +1,22 @@
 import java.util.*;
 
-interface Account { // 08 pre-finals interface
-        HashMap<String, String> user = new HashMap<>();
-        
+interface Account {
         static void username() {
             Scanner s = new Scanner(System.in);
             
             System.out.print("Enter a username: ");
             String name = s.nextLine();
+            System.out.println("Welcome " + name + "\n");
         }
 }
 
 
-abstract class Workout {// 07 pre-finals abstract
+abstract class Workout {
     public abstract void doWorkout(Display d);
 }
 
-class Calisthenics extends Workout implements Account { // 06 midterms inheritance
-    private int days; // 05 midterms encapsulation
+class Calisthenics extends Workout {
+    private int days;
     private String difficulty;
     
     public int getDays() {
@@ -44,7 +43,6 @@ class Calisthenics extends Workout implements Account { // 06 midterms inheritan
             this.difficulty = difficulty;
             } else {
                 this.difficulty = "";
-                System.out.println("Beginner, intermediate, or advanced?");
             }
     }
     
@@ -73,13 +71,13 @@ class Calisthenics extends Workout implements Account { // 06 midterms inheritan
             "Chair dips - 2x5",
             "Crunches - 2x8",
             "Mountain climbers - 2x10",
-            "Dead Hang - 2x15 seconds",
+            "Dea        d Hang - 2x15 seconds",
             "Negative pull ups - 2x3",
             "Scapula pull ups - 2x3",
             "Squats - 2x8",
             "Lunges - 2x4 each side"
         };
-
+        
         print(days, d, chest, core, back, legs, full);
     }
 
@@ -163,7 +161,7 @@ class Calisthenics extends Workout implements Account { // 06 midterms inheritan
             "Assisted pistol squats - 2x15 each side",
             "Pistol squats - 2x5 each side"
         };
-
+        
         print(days, d, chest, core, back, legs, full);
     }
 
@@ -293,21 +291,25 @@ class Calisthenics extends Workout implements Account { // 06 midterms inheritan
     public void doWorkout(Display d) {
         Scanner sc = new Scanner(System.in);
         
+        for (;;) {
         System.out.print("How many days do you want to workout? ");
         
         int days = sc.nextInt();
         sc.nextLine();
         setDays(days);
         
-        if (getDays() == 0) {
-            return;
+        if (getDays() != 0) {
+            break;
+            }
         }
         
-        System.out.println("Are you a beginner, intermediate, or advanced?");
+        for(;;) {
+        System.out.print("Are you a beginner, intermediate, or advanced? ");
         String difficulty = sc.nextLine();
         setDifficulty(difficulty);
-        if (getDifficulty().equals("")) {
-            return;
+        if (!getDifficulty().equals("")) {
+            break;
+            }
         }
 
          if (!d.ask()) {
@@ -325,8 +327,8 @@ class Calisthenics extends Workout implements Account { // 06 midterms inheritan
     }
 }
 
-class Gym extends Workout implements Account { // 06 midterms inheritance
-    private int days; // 05 midterms encapsulation
+class Gym extends Workout {
+    private int days;
     private String difficulty;
     
     public int getDays() {
@@ -590,7 +592,7 @@ class Gym extends Workout implements Account { // 06 midterms inheritance
     }
 }
 
-class Display { // 04 midterms constructor
+class Display implements Account { 
     public boolean ask() {
         Scanner sc = new Scanner(System.in);
         while (true) {
@@ -624,10 +626,11 @@ public class App implements Account {
         Scanner sc = new Scanner(System.in);
 		Workout c = new Calisthenics();
 		Workout g = new Gym();
-        Display d = new Display();
+        		Display d = new Display();
 		
 		Account.username();
-
+		
+        for (;;) {
         System.out.println("What workout do you want to do?");
 		System.out.print("Calisthenics or Gym? ");
 		
@@ -635,9 +638,12 @@ public class App implements Account {
 		
 		if (choice.equalsIgnoreCase("Calisthenics")) {
 		    c.doWorkout(d);
+		    break;
 		} else if (choice.equalsIgnoreCase("Gym")) {
 		    g.doWorkout(d);
-		}
+		    break;
+		    }
+        }
 
         // * Hello good day po student sorry for being a burden as a teacher i really
         // want all of you to be good if not good knowledgable in programming so i decided
