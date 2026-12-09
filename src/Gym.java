@@ -261,7 +261,10 @@ class Gym extends Workout {
             }
         }
 
-         d.ask();
+         if (!d.ask()) {
+            System.out.println("Maybe next time");
+            return;
+         }
         
         if (getDifficulty().equalsIgnoreCase("Beginner")) {
             beginnerGym(getDays(), d);
